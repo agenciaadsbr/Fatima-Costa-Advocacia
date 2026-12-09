@@ -10,8 +10,9 @@
 
   /* ---------- Dados profissionais vindos da configuração ---------- */
   if (CFG.oab) {
-    $('#oab-line').textContent = CFG.oab;
-    $('#oab-foot').textContent = CFG.oab;
+    var ol = $('#oab-line'), of = $('#oab-foot');
+    ol.textContent = ' · ' + CFG.oab; ol.hidden = false;
+    of.textContent = CFG.oab; of.hidden = false;
   }
   if (CFG.email) {
     var ef = $('#email-foot');
