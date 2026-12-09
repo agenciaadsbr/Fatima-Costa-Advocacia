@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato recebido | Fátima Costa Advocacia</title>
+<meta name="claude:search" content="Página de confirmação de contato de um escritório de advocacia. Mostra que os dados foram recebidos e, após alguns segundos, abre a conversa no WhatsApp da advogada, com um botão para abrir manualmente.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#172C45">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<!-- fonts self-hosted -->
+
+
+<style>
+@font-face{font-family:"Montserrat";font-weight:400;font-display:swap;src:url(../assets/fonts/montserrat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:700;font-display:swap;src:url(../assets/fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:800;font-display:swap;src:url(../assets/fonts/montserrat-latin-800-normal.woff2) format("woff2")}
+:root{--navy:#0E1B2C;--paper:#F7F5F0;--gold:#C1B287;--muted:#C6D0DA;--wa:#178C47;--wa-h:#11733A;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#18304F,var(--navy) 60%);color:#EEF1F4;font:400 17.5px/1.6 "Montserrat",system-ui,sans-serif;display:grid;place-items:center;padding:24px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.card{width:100%;max-width:520px;text-align:center;position:relative}
+.card::before{content:"";position:absolute;left:50%;top:76px;width:200px;height:200px;margin-left:-100px;border:1px solid rgba(182,154,112,.3);border-radius:50%;z-index:-1}
+.mono{display:block;width:54px;margin:0 auto 34px;color:var(--gold)}
+.ring{width:132px;height:132px;margin:0 auto 30px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:rgba(255,255,255,.14)}
+.ring .fg{stroke:var(--gold);stroke-dasharray:377;stroke-dashoffset:377;stroke-linecap:round}
+.ring.run .fg{animation:fill var(--d,3s) linear forwards}
+.ring .ok{position:absolute;inset:0;display:grid;place-items:center}
+.ring .ok svg{width:48px;height:48px;transform:none;stroke:#F7F5F0;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes fill{to{stroke-dashoffset:0}}
+h1{font:800 clamp(28px,6vw,40px)/1.12 "Montserrat",system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 14px;color:#fff;text-wrap:balance}
+p{margin:0 0 12px;color:var(--muted)}
+.status{font-size:17px;color:#E9E0D4;min-height:1.6em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:14px 30px;margin-top:22px;border-radius:999px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:18px;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}
+.btn:hover{background:var(--wa-h)}
+.btn svg{width:24px;height:24px}
+.btn:focus-visible,a:focus-visible{outline:3px solid #E2B76A;outline-offset:3px}
+.back{display:block;width:max-content;margin:22px auto 0;color:#C6D0DA;font-size:15px}
+.warn{display:none;margin-top:22px;background:#FFF3D6;color:#6B4E12;border-radius:12px;padding:12px 14px;font-size:15px;text-align:left}
+@media (max-width:480px){.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <svg class="mono" viewBox="0 0 427 584" role="img" aria-label="Fátima Costa Advocacia"><path fill="currentColor" d="M294.8 582.7C294.2 582.6 291.3 582.3 288.2 582.0C266.1 580.1 241.2 572.1 222.2 560.8C208.4 552.7 197.7 544.4 187.3 533.8C170.8 517.1 159.4 499.0 152.7 479.1C150.6 472.7 150.2 471.2 149.0 465.5C145.1 446.9 145.2 429.4 149.3 414.0C152.5 401.8 157.2 392.8 166.1 382.0C170.5 376.5 178.5 369.1 191.2 358.5C193.7 356.5 196.7 353.9 197.8 352.9C200.7 350.2 200.7 350.9 198.1 359.0C196.6 363.9 194.4 375.2 193.0 385.8C191.9 393.8 191.6 401.1 191.7 416.0C191.9 430.2 192.3 436.3 193.5 444.5C195.1 454.3 195.2 454.7 196.5 460.9C197.5 465.1 197.9 466.6 200.1 473.5C201.2 477.2 202.4 480.5 202.6 480.7C202.8 481.0 203.0 481.5 203.0 481.9C203.0 482.2 203.5 483.6 204.1 484.9C204.6 486.2 205.5 488.1 206.0 489.2C216.0 511.8 229.3 529.2 246.8 542.8C249.7 545.0 252.7 547.2 253.4 547.6C254.1 547.9 255.8 549.0 257.2 549.8C263.9 554.2 274.8 558.9 284.8 561.7C295.3 564.6 300.2 565.2 314.0 565.2C325.7 565.2 327.4 565.1 334.1 563.8C345.4 561.8 353.4 559.1 362.5 554.3C379.4 545.5 395.2 529.6 407.6 508.9C410.3 504.3 419.0 486.9 419.0 486.0C419.0 485.5 419.6 484.6 420.3 484.1C422.1 482.7 424.0 483.3 425.1 485.6C425.9 487.2 425.9 488.3 425.5 496.1C424.6 512.3 424.0 529.2 424.0 535.4C424.0 542.7 423.1 545.7 419.7 549.4C408.4 562.0 375.7 575.0 342.2 580.2C339.5 580.7 336.6 581.1 335.8 581.3C329.0 582.4 299.2 583.5 294.8 582.7ZM0.8 410.2C0.2 409.8 -0.0 408.5 0.0 404.4L0.0 399.1L2.2 398.6C3.4 398.3 6.6 398.0 9.3 398.0C19.7 398.0 31.2 395.9 37.5 392.9C41.1 391.1 46.9 384.9 49.1 380.4C50.2 378.3 51.0 376.3 51.0 375.9C51.0 375.5 51.2 375.0 51.4 374.7C52.1 374.0 53.5 367.7 54.6 360.8C55.0 357.7 55.2 319.9 55.2 203.0C55.2 60.0 55.1 48.9 54.3 44.8C52.9 37.5 51.2 32.8 48.3 28.5C45.4 24.2 42.1 21.3 37.0 18.6C34.2 17.2 33.7 17.0 29.2 15.8C24.9 14.6 12.2 13.0 7.0 13.0C5.2 13.0 3.0 12.7 2.0 12.3L0.2 11.8L0.1 6.4L-0.1 1.0L142.5 1.0L285.1 1.0L286.9 2.0C288.0 2.6 289.5 4.1 290.3 5.4L291.8 7.7L291.9 51.6L292.0 95.5L290.7 96.8C287.9 99.4 284.3 97.5 283.8 93.2C282.5 83.8 280.5 75.4 277.3 65.8C267.8 37.8 249.0 22.4 218.5 17.6C209.6 16.1 204.4 16.0 164.4 16.0C121.9 16.0 116.9 16.2 114.8 18.0C113.6 19.0 111.5 23.7 110.5 27.8C107.9 38.4 107.9 39.0 107.6 120.7C107.5 183.3 107.5 196.7 108.1 197.0C108.4 197.3 124.0 197.4 142.7 197.2C176.4 197.0 182.3 196.7 190.5 195.0C199.1 193.3 205.1 189.8 209.3 184.3C211.4 181.6 214.0 176.6 214.0 175.5C214.0 175.2 214.2 174.6 214.4 174.1C214.7 173.6 215.1 172.6 215.3 171.8C215.7 170.6 216.1 170.2 217.0 170.2L218.2 170.2L218.2 203.8L218.2 237.2L216.8 237.2C215.6 237.2 215.3 237.0 214.5 234.5C211.8 227.0 208.4 222.6 202.7 219.7C192.1 214.1 181.8 213.0 138.2 213.0L108.1 213.0L107.8 214.1C107.7 214.7 107.5 243.1 107.5 277.2C107.5 316.9 107.3 340.4 107.0 342.5C105.7 350.3 102.8 358.8 99.4 364.6C98.6 366.0 98.0 367.2 98.0 367.3C98.0 368.2 91.4 377.0 81.6 389.2C77.8 393.8 73.7 398.9 72.5 400.5C71.3 402.0 68.9 404.9 67.4 406.9L64.5 410.5L33.0 410.6C10.5 410.7 1.3 410.6 0.8 410.2ZM415.9 367.6C414.3 367.4 413.4 366.4 412.3 363.5C411.8 362.3 411.1 360.5 410.7 359.6C410.0 358.1 409.7 357.2 407.7 352.6C406.4 349.7 400.6 338.1 398.6 334.5C396.2 330.1 392.4 324.4 389.2 320.5C385.2 315.5 374.9 306.7 369.8 304.0C357.7 297.4 350.5 294.6 340.0 292.5C338.5 292.2 336.5 291.7 335.5 291.5C323.1 288.5 290.9 288.1 277.4 290.7C276.8 290.8 274.9 291.2 273.2 291.5C271.6 291.8 269.5 292.3 268.5 292.5C267.5 292.7 265.6 293.2 264.2 293.5C257.7 295.1 249.3 298.1 242.1 301.5C239.8 302.6 237.8 303.5 237.5 303.5C236.7 303.5 236.9 302.7 237.8 302.0C238.5 301.4 240.5 298.8 245.4 292.1C247.9 288.6 264.5 282.7 283.8 278.5C285.6 278.1 288.2 277.6 294.9 276.5C302.8 275.2 317.8 274.0 326.7 274.0C336.1 274.0 352.7 275.2 361.9 276.5C369.0 277.6 372.4 278.1 374.2 278.5C379.2 279.6 389.4 282.1 391.2 282.8C405.9 287.8 415.2 293.3 419.3 299.5C421.9 303.4 421.9 304.0 421.5 323.4C421.2 333.2 420.9 346.4 420.8 352.8C420.7 359.1 420.3 364.9 420.1 365.6C419.6 366.7 418.0 368.2 417.4 367.9C417.3 367.9 416.7 367.8 415.9 367.6Z"/></svg>
+  <div class="ring" id="ring" aria-hidden="true">
+    <svg viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="60" fill="none" stroke-width="3"/><circle class="fg" cx="66" cy="66" r="60" fill="none" stroke-width="3"/></svg>
+    <span class="ok"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span>
+  </div>
+  <h1 id="title">Recebemos seu contato.</h1>
+  <p>Agora você vai continuar a conversa com a Dra. Fátima Costa pelo WhatsApp.</p>
+  <p class="status" id="status" role="status" aria-live="polite">Abrindo o WhatsApp em instantes…</p>
+  <a class="btn" id="wa-btn" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>Abrir o WhatsApp agora</a>
+  <p class="warn" id="warn" role="alert"></p>
+  <a class="back" href="../">Voltar para a página</a>
+</main>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/tracking.js"></script>
+<script>
+{
+  const CFG = window.LP_CONFIG || {};
+  let data = null;
+  try { data = JSON.parse(sessionStorage.getItem('lp_lead') || 'null'); } catch (e) {}
+  const qn = new URLSearchParams(location.search).get('n');
+  const first = ((data && data.nome) || qn || '').replace(/[^A-Za-zÀ-ÿ' -]/g, '').slice(0, 40);
+  if (first) document.getElementById('title').textContent = 'Recebemos seu contato, ' + first + '.';
+
+  const num = String(CFG.whatsappNumber || '').replace(/\D/g, '');
+  const msg = CFG.whatsappMessage || 'Olá, gostaria de receber orientação previdenciária.';
+  const btn = document.getElementById('wa-btn');
+  const status = document.getElementById('status');
+  const ring = document.getElementById('ring');
+  const delay = Number(CFG.redirectDelayMs) || 3000;
+
+  if (num.length < 12) {
+    status.textContent = '';
+    btn.style.display = 'none';
+    const w = document.getElementById('warn');
+    w.textContent = 'Configuração pendente: o número de WhatsApp da advogada ainda não foi informado em assets/js/config.js.';
+    w.style.display = 'block';
+  } else {
+    const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+    btn.href = url;
+    ring.style.setProperty('--d', (delay / 1000) + 's');
+    ring.classList.add('run');
+    let opened = false;
+    const go = () => {
+      if (opened) return; opened = true;
+      if (window.LPTrack) window.LPTrack.contact({ event_id: data && data.event_id });
+      status.textContent = 'Se o WhatsApp não abrir sozinho, toque no botão abaixo.';
+      window.location.href = url;
+    };
+    btn.addEventListener('click', () => { if (window.LPTrack && !opened) window.LPTrack.contact({ event_id: data && data.event_id }); opened = true; });
+    setTimeout(go, delay);
+  }
+}
+</script>
+</body>
+</html>

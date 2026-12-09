@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads — Fátima Costa Advocacia</title>
+<meta name="claude:search" content="Painel administrativo escuro de leads de uma landing page: login, gráfico de evolução diária de visitas, cadastros e taxa de conversão, tabela de conversão por LP e lista de leads com botão para abrir o WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0A0A0A;--card:#171717;--line:#262626;--line-2:#2E2E2E;--text:#FAFAFA;--muted:#A3A3A3;--dim:#737373;--wa:#22C55E;--c1:#E5E5E5;--c2:#C1B287;--c3:#60A5FA;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:28px max(4vw,16px) 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h2{margin:0;font-size:14px;font-weight:600;letter-spacing:.01em}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:transparent;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.06em;text-decoration:none;color:var(--text)}
+.btn:hover{background:#1F1F1F}
+.btn:focus-visible,input:focus-visible{outline:2px solid #525252;outline-offset:2px}
+
+/* login */
+.login{min-height:100svh;display:grid;place-items:center;padding:24px}
+.login .card{width:100%;max-width:360px;padding:28px}
+.login h1{margin:0 0 4px;font-size:18px;font-weight:600}
+.login p{margin:0 0 22px;font-size:13px}
+.login label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+.login input{width:100%;height:42px;border-radius:9px;border:1px solid var(--line-2);background:#0F0F0F;padding:0 12px;margin-bottom:14px;font-size:15px}
+.login .go{width:100%;height:42px;border-radius:9px;border:0;background:var(--text);color:#0A0A0A;font-weight:600;cursor:pointer}
+.login .go[disabled]{opacity:.6}
+.err{color:#F87171;font-size:13px;min-height:18px;margin:10px 0 0}
+
+/* painel */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.top h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.02em}
+.top p{margin:4px 0 0;font-size:13px}
+.grid{display:grid;gap:16px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.range{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;letter-spacing:.06em;color:var(--dim)}
+.range input{height:32px;border-radius:8px;border:1px solid var(--line-2);background:#0F0F0F;padding:0 8px;font-size:13px;color-scheme:dark}
+.fig{position:relative;height:300px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:10px;height:3px;border-radius:2px;display:inline-block}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--dim);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:0 10px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nowrap{white-space:nowrap}
+.scroll{overflow-x:auto}
+.wa{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:7px;border:1px solid #1F3D2A;color:var(--wa);text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}
+.wa:hover{background:#0F1F15}
+.wa svg{width:14px;height:14px}
+.empty{color:var(--dim);text-align:center;padding:26px 0}
+.tag{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:999px;background:#222;color:var(--muted);font-size:12px}
+.loading{opacity:.55;transition:opacity .2s}
+[hidden]{display:none!important}
+@media (min-width:900px){.grid-2{grid-template-columns:1fr 2fr;align-items:start}}
+@media (max-width:640px){
+  .top{flex-direction:column}.kpis{grid-template-columns:1fr}
+  .fig{height:240px}
+  .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px}
+  .stack td::before{content:attr(data-l);color:var(--dim);font-size:12px}
+  .stack td.num{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<section class="login" id="login-view" hidden>
+  <form class="card" id="login-form" novalidate>
+    <h1>Leads — Fátima Costa Advocacia</h1>
+    <p class="muted">Acesso restrito. Entre com seu usuário e senha.</p>
+    <label for="usuario">Usuário</label>
+    <input id="usuario" autocomplete="username" value="Admin" required>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <button class="go" type="submit">Entrar</button>
+    <p class="err" id="login-err" role="alert"></p>
+  </form>
+</section>
+
+<main class="wrap" id="app-view" hidden>
+  <header class="top">
+    <div>
+      <h1>LEADS — FÁTIMA COSTA ADVOCACIA</h1>
+      <p class="muted" id="total">Carregando…</p>
+    </div>
+    <button class="btn" id="logout" type="button">SAIR</button>
+  </header>
+
+  <div class="grid">
+    <div class="kpis">
+      <div class="card kpi"><div class="l">Visitas no período</div><div class="v" id="k-vis">–</div></div>
+      <div class="card kpi"><div class="l">Leads no período</div><div class="v" id="k-lead">–</div></div>
+      <div class="card kpi"><div class="l">Conversão no período</div><div class="v" id="k-conv">–</div></div>
+    </div>
+
+    <section class="card" aria-labelledby="t-evo">
+      <div class="head">
+        <h2 id="t-evo">Evolução diária</h2>
+        <div class="range">
+          <label for="de">DE</label><input type="date" id="de">
+          <label for="ate">ATÉ</label><input type="date" id="ate">
+        </div>
+      </div>
+      <div class="fig"><canvas id="chart" aria-label="Gráfico de visitas, cadastros e taxa de conversão por dia" role="img"></canvas></div>
+      <div class="legend">
+        <span><i style="background:var(--c1)"></i>Visitas</span>
+        <span><i style="background:var(--c2)"></i>Cadastros</span>
+        <span><i style="background:var(--c3)"></i>Taxa de conversão (%)</span>
+      </div>
+    </section>
+
+    <div class="grid grid-2">
+      <section class="card" aria-labelledby="t-lp">
+        <div class="head"><h2 id="t-lp">Conversão por LP</h2></div>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>LP</th><th class="num">Visitas</th><th class="num">Leads</th><th class="num">Conv.</th></tr></thead>
+          <tbody id="lp-body"><tr><td colspan="4" class="empty">Carregando…</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <section class="card" aria-labelledby="t-leads">
+        <div class="head"><h2 id="t-leads">Leads</h2><span class="muted" id="leads-count" style="font-size:12px"></span></div>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Nome</th><th>WhatsApp</th><th>LP</th><th>Origem</th><th>Data</th><th>Ação</th></tr></thead>
+          <tbody id="leads-body"><tr><td colspan="6" class="empty">Carregando…</td></tr></tbody>
+        </table></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/vendor/chart.umd.js"></script>
+<script src="assets/js/config.js"></script>
+<script>
+{
+  const CFG = (window.LP_CONFIG && window.LP_CONFIG.leads) || {};
+  const SITE = CFG.site || 'fatima-costa';
+  const CLIENTE = 'Fátima Costa Advocacia';
+  // Usuário exibido -> e-mail técnico no Supabase Auth
+  const USERS = { admin: 'admin@fatima-costa.adsbr.internal' };
+  const TZ = 'America/Sao_Paulo';
+
+  const $ = (s) => document.querySelector(s);
+  const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, storageKey: 'fc-dash-auth' } });
+  let chart = null;
+
+  const pad = (n) => String(n).padStart(2, '0');
+  const dayKey = (d) => { const p = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d); return p; };
+  const todayKey = () => dayKey(new Date());
+  const shiftKey = (key, days) => { const [y, m, d] = key.split('-').map(Number); const dt = new Date(Date.UTC(y, m - 1, d + days)); return dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate()); };
+  // limites do dia em São Paulo (UTC-3, sem horário de verão)
+  const startIso = (key) => key + 'T00:00:00-03:00';
+  const endIso = (key) => shiftKey(key, 1) + 'T00:00:00-03:00';
+  const fmtDate = (iso) => new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+  const fmtPhone = (raw) => {
+    let d = String(raw || '').replace(/\D/g, '');
+    if (d.length > 11 && d.startsWith('55')) d = d.slice(2);
+    if (d.length === 11) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    if (d.length === 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return raw || '';
+  };
+  const waNumber = (raw) => { let d = String(raw || '').replace(/\D/g, ''); if (d.length === 10 || d.length === 11) d = '55' + d; return d; };
+  const pct = (a, b) => b > 0 ? (a / b * 100) : 0;
+  const fmtPct = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  const fmtInt = (v) => v.toLocaleString('pt-BR');
+
+  function el(tag, text, cls, label) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; if (label) e.dataset.l = label; return e; }
+  function emptyRow(tbody, cols, msg) { tbody.replaceChildren(); const tr = document.createElement('tr'); const td = el('td', msg, 'empty'); td.colSpan = cols; tr.appendChild(td); tbody.appendChild(tr); }
+
+  async function fetchAll(table, cols, fromKey, toKey) {
+    const out = []; const size = 1000;
+    for (let from = 0; ; from += size) {
+      let q = sb.from(table).select(cols).eq('site', SITE).order('created_at', { ascending: false }).range(from, from + size - 1);
+      if (fromKey) q = q.gte('created_at', startIso(fromKey));
+      if (toKey) q = q.lt('created_at', endIso(toKey));
+      const { data, error } = await q;
+      if (error) throw error;
+      out.push(...data);
+      if (data.length < size) break;
+    }
+    return out;
+  }
+
+  async function load() {
+    const de = $('#de').value, ate = $('#ate').value;
+    if (!de || !ate || de > ate) return;
+    document.body.classList.add('loading');
+    try {
+      const [total, visits, leads] = await Promise.all([
+        sb.from('lp_leads').select('id', { count: 'exact', head: true }).eq('site', SITE),
+        fetchAll('lp_visits', 'created_at', de, ate),
+        fetchAll('lp_leads', 'id,nome,whatsapp,origem,site,created_at', de, ate)
+      ]);
+      if (total.error) throw total.error;
+      const t = total.count || 0;
+      $('#total').textContent = t === 1 ? '1 lead no total' : fmtInt(t) + ' leads no total';
+      render(visits, leads, de, ate);
+    } catch (e) {
+      console.error(e);
+      $('#total').textContent = 'Não foi possível carregar os dados.';
+      emptyRow($('#lp-body'), 4, 'Nenhum dado encontrado');
+      emptyRow($('#leads-body'), 6, 'Nenhum lead encontrado');
+      if (e && /JWT|auth/i.test(e.message || '')) { await sb.auth.signOut(); show(false); }
+    } finally { document.body.classList.remove('loading'); }
+  }
+
+  function render(visits, leads, de, ate) {
+    // série diária
+    const days = []; for (let k = de; k <= ate; k = shiftKey(k, 1)) days.push(k);
+    const v = Object.fromEntries(days.map((k) => [k, 0])), l = Object.fromEntries(days.map((k) => [k, 0]));
+    visits.forEach((r) => { const k = dayKey(new Date(r.created_at)); if (k in v) v[k]++; });
+    leads.forEach((r) => { const k = dayKey(new Date(r.created_at)); if (k in l) l[k]++; });
+    const vs = days.map((k) => v[k]), ls = days.map((k) => l[k]), cs = days.map((k, i) => +pct(ls[i], vs[i]).toFixed(1));
+    const labels = days.map((k) => k.slice(8, 10) + '/' + k.slice(5, 7));
+
+    $('#k-vis').textContent = fmtInt(visits.length);
+    $('#k-lead').textContent = fmtInt(leads.length);
+    $('#k-conv').textContent = fmtPct(pct(leads.length, visits.length));
+
+    const data = { labels, datasets: [
+      { label: 'Visitas', data: vs, borderColor: '#E5E5E5', backgroundColor: '#E5E5E5', yAxisID: 'y', tension: .3, pointRadius: 0, pointHoverRadius: 4, borderWidth: 2 },
+      { label: 'Cadastros', data: ls, borderColor: '#C1B287', backgroundColor: '#C1B287', yAxisID: 'y', tension: .3, pointRadius: 0, pointHoverRadius: 4, borderWidth: 2 },
+      { label: 'Conversão (%)', data: cs, borderColor: '#60A5FA', backgroundColor: '#60A5FA', yAxisID: 'y1', tension: .3, pointRadius: 0, pointHoverRadius: 4, borderWidth: 1.5, borderDash: [4, 4] }
+    ] };
+    if (chart) { chart.data = data; chart.update(); }
+    else {
+      chart = new Chart($('#chart'), { type: 'line', data, options: {
+        responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false }, tooltip: { backgroundColor: '#0A0A0A', borderColor: '#2E2E2E', borderWidth: 1, padding: 10, callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + (c.dataset.yAxisID === 'y1' ? fmtPct(c.parsed.y) : fmtInt(c.parsed.y)) } } },
+        scales: {
+          x: { grid: { color: '#1F1F1F' }, ticks: { color: '#737373', maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+          y: { beginAtZero: true, grid: { color: '#1F1F1F' }, ticks: { color: '#737373', precision: 0 } },
+          y1: { beginAtZero: true, position: 'right', grid: { display: false }, ticks: { color: '#60A5FA', callback: (x) => x + '%' } }
+        } } });
+    }
+
+    // conversão por LP
+    const lpBody = $('#lp-body');
+    if (!visits.length && !leads.length) emptyRow(lpBody, 4, 'Nenhum dado encontrado');
+    else {
+      lpBody.replaceChildren();
+      const tr = document.createElement('tr');
+      tr.append(el('td', SITE, '', 'LP'), el('td', fmtInt(visits.length), 'num', 'Visitas'), el('td', fmtInt(leads.length), 'num', 'Leads'), el('td', fmtPct(pct(leads.length, visits.length)), 'num', 'Conv.'));
+      lpBody.appendChild(tr);
+    }
+
+    // leads
+    const body = $('#leads-body');
+    $('#leads-count').textContent = leads.length ? fmtInt(leads.length) + ' no período' : '';
+    if (!leads.length) { emptyRow(body, 6, 'Nenhum lead encontrado'); return; }
+    body.replaceChildren();
+    leads.forEach((r) => {
+      const tr = document.createElement('tr');
+      const nome = (r.nome || '').trim();
+      const tdOrig = el('td', null, '', 'Origem'); tdOrig.appendChild(el('span', r.origem || 'direto', 'tag'));
+      const tdAct = el('td', null, '', 'Ação');
+      const num = waNumber(r.whatsapp);
+      if (num) {
+        const a = document.createElement('a');
+        a.className = 'wa'; a.target = '_blank'; a.rel = 'noopener';
+        a.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Olá, ' + (nome.split(' ')[0] || nome) + '. Recebemos seu contato através da ' + CLIENTE + ' e gostaria de dar continuidade ao seu atendimento.');
+        a.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74 2.48 1.07 2.48.71 2.93.67.45-.04 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
+        a.appendChild(document.createTextNode('WhatsApp'));
+        a.setAttribute('aria-label', 'Abrir conversa no WhatsApp com ' + nome);
+        tdAct.appendChild(a);
+      }
+      tr.append(el('td', nome, '', 'Nome'), el('td', fmtPhone(r.whatsapp), 'nowrap', 'WhatsApp'), el('td', r.site, 'nowrap', 'LP'), tdOrig, el('td', fmtDate(r.created_at), 'nowrap', 'Data'), tdAct);
+      body.appendChild(tr);
+    });
+  }
+
+  function show(logged) {
+    $('#login-view').hidden = logged; $('#app-view').hidden = !logged;
+    if (logged) load(); else setTimeout(() => $('#senha').focus(), 50);
+  }
+
+  $('#login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const u = $('#usuario').value.trim().toLowerCase(), p = $('#senha').value;
+    const err = $('#login-err'); err.textContent = '';
+    const email = USERS[u] || (u.includes('@') ? u : null);
+    if (!email || !p) { err.textContent = 'Usuário ou senha inválidos.'; return; }
+    const btn = e.target.querySelector('.go'); btn.disabled = true; btn.textContent = 'Entrando…';
+    const { error } = await sb.auth.signInWithPassword({ email, password: p });
+    btn.disabled = false; btn.textContent = 'Entrar';
+    if (error) { err.textContent = 'Usuário ou senha inválidos.'; return; }
+    $('#senha').value = ''; show(true);
+  });
+  $('#logout').addEventListener('click', async () => { await sb.auth.signOut(); show(false); });
+  ['#de', '#ate'].forEach((s) => $(s).addEventListener('change', load));
+
+  // período padrão: últimos 30 dias
+  $('#ate').value = todayKey(); $('#de').value = shiftKey(todayKey(), -29);
+  sb.auth.getSession().then(({ data }) => show(!!(data && data.session)));
+}
+</script>
+</body>
+</html>
