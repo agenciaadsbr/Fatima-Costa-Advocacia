@@ -6,8 +6,8 @@
  */
 window.LP_CONFIG = {
   // WhatsApp da Dra. Fátima, só números, com DDI 55 + DDD. Ex.: "5586999999999"
-  whatsappNumber: "",
-  whatsappMessage: "Olá, gostaria de receber orientação previdenciária.",
+  whatsappNumber: "558694973182",
+  whatsappMessage: "Olá! Vim do google e quero falar com um advogado especialista.",
 
   // Tempo de espera na rota /redirect antes de abrir o WhatsApp (ms)
   redirectDelayMs: 3000,
