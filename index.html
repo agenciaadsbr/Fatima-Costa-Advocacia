@@ -297,7 +297,7 @@ p{margin:0 0 1em}
 .an-big{color:var(--navy);margin:0;max-width:14ch}
 .an-big .hl{color:var(--gold-d);font-weight:500}
 .an-text{font-size:clamp(18px,1.6vw,19px);max-width:46ch}
-.facts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
+.facts{list-style:none;padding:0;margin:clamp(28px,3.5vw,44px) 0 0;display:grid;gap:0}
 .facts li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:14px 0;border-top:1px solid rgba(23,44,69,.16)}
 .facts .ico{color:var(--navy);width:28px;height:28px;margin-top:2px}
 .facts b{display:block;font:700 17px/1.3 var(--display);margin-bottom:4px}
@@ -311,6 +311,8 @@ p{margin:0 0 1em}
 .inss .note{font-size:15px;color:var(--on-dark-2);margin:12px 0 0}
 @media (min-width:900px){
   .an-grid{grid-template-columns:.9fr 1.1fr;align-items:start;gap:72px}
+  .facts{grid-template-columns:repeat(3,1fr);gap:32px}
+  .facts li{grid-template-columns:1fr;gap:12px;padding:22px 0 0;border-top:1px solid rgba(23,44,69,.22)}
   .inss{grid-template-columns:.8fr 1.2fr;gap:64px}
 }
 </style>
@@ -321,13 +323,13 @@ p{margin:0 0 1em}
       <h2 id="h-an" class="an-big" data-split>Cada regra muda <span class="hl">o resultado.</span></h2>
       <div>
         <p class="an-text reveal">Um pedido feito na regra errada, ou sem a prova certa, pode ser negado ou render menos. Por isso a orientação começa antes do pedido.</p>
-        <ul class="facts">
-          <li class="reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/></svg><div><b>Regras de transição</b><span>Quem já contribuía antes da Reforma de 2019 pode ter mais de uma regra possível.</span></div></li>
-          <li class="reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4 4V21a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 21z"/><path d="M14 2.5v4h4M9 12h6M9 16h4"/></svg><div><b>Documentos e provas</b><span>CNIS, carteira de trabalho, laudos e provas de atividade rural pesam na decisão.</span></div></li>
-          <li class="reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><div><b>Prazos</b><span>Recursos e revisões têm prazo. Perder o prazo pode fechar um caminho.</span></div></li>
-        </ul>
       </div>
     </div>
+    <ul class="facts">
+      <li class="reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/></svg><div><b>Regras de transição</b><span>Quem já contribuía antes da Reforma de 2019 pode ter mais de uma regra possível.</span></div></li>
+      <li class="reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4 4V21a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 21z"/><path d="M14 2.5v4h4M9 12h6M9 16h4"/></svg><div><b>Documentos e provas</b><span>CNIS, carteira de trabalho, laudos e provas de atividade rural pesam na decisão.</span></div></li>
+      <li class="reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><div><b>Prazos</b><span>Recursos e revisões têm prazo. Perder o prazo pode fechar um caminho.</span></div></li>
+    </ul>
     <div class="inss reveal-up">
       <h3>O que a análise considera</h3>
       <div>
