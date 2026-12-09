@@ -26,6 +26,7 @@
     img.loading = 'lazy'; img.decoding = 'async'; img.width = 800; img.height = 1000;
     box.appendChild(img);
   }
+  try { if (new URLSearchParams(location.search).get('gtm_debug')) sessionStorage.setItem('lp_gtm_debug', '1'); } catch (e) {}
   var ano = $('#ano'); if (ano) ano.textContent = String(new Date().getFullYear());
 
   /* ---------- UTMs e identificadores de clique ---------- */
@@ -215,7 +216,11 @@
       .catch(function (err) { console.error('[LP] Falha ao registrar o lead:', err); return 'failed'; })
       .then(function (status) {
         if (!bot && window.LPTrack) window.LPTrack.lead({ event_id: eventId });
-        var url = redirectUrl() + (saved ? '' : '?n=' + encodeURIComponent(first));
+        var qs = [];
+        if (!saved) qs.push('n=' + encodeURIComponent(first));
+        var dbg = new URLSearchParams(location.search).get('gtm_debug');
+        if (dbg) qs.push('gtm_debug=' + encodeURIComponent(dbg));
+        var url = redirectUrl() + (qs.length ? '?' + qs.join('&') : '');
         setTimeout(function () { location.href = url; }, 150);
       });
   });
