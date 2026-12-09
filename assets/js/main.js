@@ -26,7 +26,6 @@
     img.loading = 'lazy'; img.decoding = 'async'; img.width = 800; img.height = 1000;
     box.appendChild(img);
   }
-  try { if (new URLSearchParams(location.search).get('gtm_debug')) sessionStorage.setItem('lp_gtm_debug', '1'); } catch (e) {}
   var ano = $('#ano'); if (ano) ano.textContent = String(new Date().getFullYear());
 
   /* ---------- UTMs e identificadores de clique ---------- */

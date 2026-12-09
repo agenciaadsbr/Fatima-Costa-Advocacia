@@ -106,18 +106,10 @@ p{margin:0 0 12px;color:var(--muted)}
       window.location.href = url;
     };
     btn.addEventListener('click', () => { if (window.LPTrack && !opened) window.LPTrack.contact({ event_id: data && data.event_id }); opened = true; });
-    // Modo de teste do Google (Tag Assistant): não sai da página, para a sessão não cair.
-    let debug = new URLSearchParams(location.search).has('gtm_debug');
-    try { debug = debug || sessionStorage.getItem('lp_gtm_debug') === '1'; } catch (e) {}
-    if (debug) {
-      ring.classList.remove('run');
-      status.textContent = 'Modo de teste do Google: o WhatsApp não abre sozinho. Use o botão abaixo.';
-    } else {
-      // Espera o Google confirmar o envio da conversão (até 3 s a mais) antes de sair da página.
-      let t0 = 0;
-      const tryGo = () => (window.__lpConvSent || Date.now() - t0 > 3000) ? go() : setTimeout(tryGo, 150);
-      setTimeout(() => { t0 = Date.now(); tryGo(); }, delay);
-    }
+    // Espera o Google confirmar o envio da conversão (até 3 s a mais) antes de sair da página.
+    let t0 = 0;
+    const tryGo = () => (window.__lpConvSent || Date.now() - t0 > 3000) ? go() : setTimeout(tryGo, 150);
+    setTimeout(() => { t0 = Date.now(); tryGo(); }, delay);
   }
 }
 </script>
